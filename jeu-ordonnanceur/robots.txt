@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jeu-ordonnanceur.theolbd.fr/sitemap.xml

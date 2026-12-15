@@ -1,0 +1,53 @@
+== A. vmstat au repos (colonnes r = processus prêts, cs = changements de contexte par seconde) ==
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 0  0      0 1364960  70288 1714720    0    0     0     0  970  917  1  1 98  0  0  0
+ 0  0      0 1364960  70288 1714720    0    0     0     0  208  115  0  0 100  0  0  0
+ 0  0      0 1365576  70288 1714720    0    0     0    56  170   91  0  0 100  0  0  0
+ 0  0      0 1368480  70288 1714720    0    0     0     0  206  102  0  0 100  0  0  0
+ 0  0      0 1368480  70288 1714720    0    0     0     0  158   84  0  0 99  0  0  0
+
+== B. vmstat sous charge : stress-ng --cpu 8 (2 processus de calcul par cœur) ==
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 8  0      0 1350968  70288 1714940    0    0     0     0 4140 1945 100  0  0  0  0  0
+ 8  0      0 1350680  70288 1714944    0    0     0    36 4089 1416 100  0  0  0  0  0
+ 8  0      0 1351164  70288 1714952    0    0     0     0 4190 2607 100  0  0  0  0  0
+ 8  0      0 1349524  70292 1714940    0    0     0    60 4135 1932 100  0  0  0  0  0
+ 8  0      0 1349424  70292 1714944    0    0     0     0 4104 1434 100  0  0  0  0  0
+
+== C. Commutations volontaires et forcées (5 s, sur le cœur 1) ==
+processus                          volontaires    forcées      
+charge (calcul pur)                0              906           
+boucle sleep 10 ms (type E/S)      410            1             
+
+== D. perf stat sur toute la machine pendant 5 s, avec stress-ng --cpu 8 ==
+             7 716      context-switches                                                      
+                85      cpu-migrations                                                        
+         20 024,88 msec task-clock                                                            
+       5,005999757 seconds time elapsed
+
+== E. Coût d'un aller-retour entre deux processus (perf bench sched pipe, 200 000 échanges) ==
+-- les deux processus sur le même cœur :
+     Total time: 0.272 [sec]
+       1,361155 usecs/op
+-- sur deux cœurs différents :
+     Total time: 1.682 [sec]
+       8,411585 usecs/op
+
+== F. Latence d'ordonnancement par tâche (perf sched, 5 s avec stress-ng --cpu 8) ==
+
+ -------------------------------------------------------------------------------------------------------------------------------------------
+  Task                  |   Runtime ms  |  Count   | Avg delay ms    | Max delay ms    | Max delay start           | Max delay end          |
+ -------------------------------------------------------------------------------------------------------------------------------------------
+  stress-ng-cpu:(8)     |  19856.848 ms |     6624 | avg:   3.048 ms | max:  13.775 ms | max start:  1820.124503 s | max end:  1820.138278 s
+  Thread-1 (colle:10933 |     17.947 ms |        6 | avg:   0.838 ms | max:   3.005 ms | max start:  1820.400500 s | max end:  1820.403505 s
+  sort:(12)             |      4.836 ms |      230 | avg:   0.080 ms | max:   2.580 ms | max start:  1821.178275 s | max end:  1821.180855 s
+  sshd-session:(4)      |     29.074 ms |      120 | avg:   0.230 ms | max:   2.392 ms | max start:  1820.208686 s | max end:  1820.211078 s
+  rcu_preempt:15        |      0.550 ms |      119 | avg:   0.683 ms | max:   2.229 ms | max start:  1820.124499 s | max end:  1820.126728 s
+  kworker/u16:1-e:12357 |      0.772 ms |       47 | avg:   0.306 ms | max:   2.146 ms | max start:  1820.230197 s | max end:  1820.232343 s
+  sshd-auth:(2)         |      8.891 ms |       36 | avg:   0.657 ms | max:   1.992 ms | max start:  1821.040500 s | max end:  1821.042492 s
+  systemd-journal:544   |      3.183 ms |       32 | avg:   0.234 ms | max:   1.991 ms | max start:  1816.697496 s | max end:  1816.699487 s
+  update-motd-una:(2)   |      0.730 ms |        3 | avg:   0.667 ms | max:   1.987 ms | max start:  1821.166506 s | max end:  1821.168493 s
+  release-upgrade:(2)   |      2.114 ms |       25 | avg:   0.125 ms | max:   1.985 ms | max start:  1821.155515 s | max end:  1821.157499 s
+== FIN ==

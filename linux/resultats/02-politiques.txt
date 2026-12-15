@@ -1,0 +1,18 @@
+== Politiques disponibles (chrt -m) ==
+SCHED_OTHER min/max priority	: 0/0
+SCHED_FIFO min/max priority	: 1/99
+SCHED_RR min/max priority	: 1/99
+SCHED_BATCH min/max priority	: 0/0
+SCHED_IDLE min/max priority	: 0/0
+SCHED_DEADLINE min/max priority	: 0/0
+Tranche de temps SCHED_RR : 100 ms
+
+== A. SCHED_OTHER, SCHED_BATCH et SCHED_IDLE sur le même cœur (15 s) ==
+OTHER    50.0 %
+BATCH    50.0 %
+IDLE     0.1 %
+
+== B. Un processus SCHED_FIFO (priorité 10) contre un SCHED_OTHER sur le même cœur (15 s) ==
+FIFO     94.9 %
+OTHER    5.1 %
+== FIN ==

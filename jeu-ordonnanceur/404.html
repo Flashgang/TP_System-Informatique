@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page introuvable · Jeu de l'ordonnanceur</title>
+  <meta name="description" content="Cette page n'existe pas. Retourne au Jeu de l'ordonnanceur pour continuer à réviser.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f7f7f5">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/images/icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/icone-180.png">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+  <main class="page introuvable">
+    <div class="code">ERREUR 404</div>
+    <h1>Ce processus n'est jamais arrivé</h1>
+    <p>La page demandée n'est pas dans la file des prêts : le CPU l'attend encore.</p>
+
+    <div class="gantt-404" role="img" aria-label="Diagramme de Gantt : P1 et P2 s'exécutent, le processus 404 n'arrive jamais">
+      <div class="ligne cpu"><span class="nom">CPU</span><span class="piste">
+        <span class="barre" style="left:0;width:30%;background:#2b7d9f">P1</span>
+        <span class="barre" style="left:30%;width:30%;background:#7a5ea8">P2</span>
+      </span></div>
+      <div class="ligne"><span class="nom">P1</span><span class="piste"><span class="barre" style="left:0;width:30%;background:#2b7d9f"></span></span></div>
+      <div class="ligne"><span class="nom">P2</span><span class="piste"><span class="barre" style="left:30%;width:30%;background:#7a5ea8"></span></span></div>
+      <div class="ligne"><span class="nom">404</span><span class="piste"><span class="absent">introuvable</span></span></div>
+    </div>
+
+    <a class="btn btn-principal" href="/">Retour au jeu</a>
+  </main>
+
+  <footer class="pied">
+    <nav class="pied-liens" aria-label="Pages du site">
+      <a href="/rgpd.html">Confidentialité</a>
+      <a href="/cgu.html">Mentions légales et CGU</a>
+    </nav>
+  </footer>
+</body>
+</html>

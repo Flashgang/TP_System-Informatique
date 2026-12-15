@@ -1,0 +1,15 @@
+[Unit]
+Description=ordo-observ : observation de l'ordonnanceur (page web sur le port 8080)
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/ordo-observ/ordo-observ.py
+Restart=always
+# Le service doit rester utilisable même quand des processus temps réel saturent un cœur
+Nice=-5
+DynamicUser=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

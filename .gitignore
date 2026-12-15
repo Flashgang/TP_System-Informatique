@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Node / Python
+node_modules/
+npm-debug.log*
+*.log
+__pycache__/
+*.pyc
+
+# Binaire compilé de la maquette Linux (gcc -o charge charge.c)
+linux/maquette/charge
+
+# Vercel (créé par « vercel link »)
+.vercel/
+
+# Secrets éventuels (le projet n'en utilise aucun)
+.env
+.env.*

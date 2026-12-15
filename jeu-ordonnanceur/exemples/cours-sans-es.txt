@@ -1,0 +1,6 @@
+# Exemple classique du cours (sans E/S) : comparer FCFS, SJF et SRTF
+# nom  arrivée  priorité  rafales (CPU E/S CPU E/S ... CPU)
+P1  0  3  8
+P2  1  1  4
+P3  2  4  9
+P4  3  2  5

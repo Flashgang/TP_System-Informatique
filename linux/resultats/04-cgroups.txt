@@ -1,0 +1,23 @@
+== A. Plafond : cpu.max = 20000 100000 (20 ms toutes les 100 ms, soit 20 % d'un cœur) ==
+processus dans tp-limite : 20.1 % d'un cœur
+cpu.stat :
+   usage_usec 2216803
+   nr_periods 111
+   nr_throttled 110
+   throttled_usec 8798671
+
+== B. Répartition : le groupe A a 1 processus, le groupe B en a 3, tous sur le cœur 1 ==
+cpu.weight A=100, B=100 :          groupe A  50.0 %   groupe B    50 %   (chaque processus de B : 16.6 16.7 16.7 )
+cpu.weight A=300, B=100 :          groupe A  75.1 %   groupe B  24.9 %   (chaque processus de B : 8.3 8.3 8.3 )
+Pour comparer, sans groupes chacun des 4 processus aurait 25 %, donc 75 % pour B.
+
+== C. cpuset : enfermer un groupe sur un seul cœur ==
+    PID PSR %CPU COMMAND
+  22143   0 50.4 charge
+  22148   0 50.0 charge
+(colonne PSR = cœur utilisé : les deux processus restent sur le cœur 0 et se le partagent)
+
+== D. La même chose avec systemd : systemd-run -p CPUQuota=50% ==
+cpu.max de l'unité : 50000 100000
+processus de l'unité tp-quota : 50.0 % d'un cœur
+== FIN ==

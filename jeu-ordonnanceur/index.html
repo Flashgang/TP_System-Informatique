@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jeu de l'ordonnanceur · Réviser l'ordonnancement CPU</title>
+  <meta name="description" content="Joue l'ordonnanceur : choisis quel processus passe sur le CPU (FCFS, SJF, SRTF, priorités, Round Robin). Campagne, fiches de cours, exercices et examen blanc.">
+  <link rel="canonical" href="https://jeu-ordonnanceur.theolbd.fr/">
+  <meta name="theme-color" content="#f7f7f5">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Jeu de l'ordonnanceur">
+  <meta property="og:title" content="Jeu de l'ordonnanceur · Réviser l'ordonnancement CPU">
+  <meta property="og:description" content="Tu es l'ordonnanceur : choisis qui passe sur le CPU. 13 niveaux, fiches de cours, exercices type examen.">
+  <meta property="og:url" content="https://jeu-ordonnanceur.theolbd.fr/">
+  <meta property="og:image" content="https://jeu-ordonnanceur.theolbd.fr/images/apercu.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Diagramme de Gantt coloré et titre « Jeu de l'ordonnanceur »">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="images/icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/icone-180.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="marque">
+      <span class="marque-puce" aria-hidden="true"></span>
+      <div>
+        <h1>Jeu de l'ordonnanceur</h1>
+        <p>Tu es l'ordonnanceur : choisis qui passe sur le CPU. Révise en jouant.</p>
+      </div>
+    </div>
+    <nav class="onglets" aria-label="Modes de jeu">
+      <button class="onglet actif" data-ecran="reviser">Réviser</button>
+      <button class="onglet" data-ecran="exercices">Exercices</button>
+      <button class="onglet" data-ecran="config">Partie libre</button>
+      <button class="onglet" data-ecran="devine">Devine l'algorithme</button>
+      <button class="onglet" data-ecran="quantum">Étude du quantum</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= RÉVISER (campagne + fiches) ================= -->
+    <section class="ecran" id="ecran-reviser">
+      <div class="panneau profil" id="profil"></div>
+      <div class="panneau briefing" id="briefing" hidden></div>
+      <div class="panneau">
+        <div class="titre-ligne">
+          <h2>La campagne</h2>
+          <span class="aide">Chaque niveau terminé débloque le suivant.</span>
+        </div>
+        <div class="carte-niveaux" id="carte-niveaux"></div>
+      </div>
+      <div class="panneau">
+        <h2>Fiches de cours</h2>
+        <div class="fiches" id="fiches"></div>
+      </div>
+      <p class="raz"><button class="btn btn-discret btn-petit" id="btn-raz">Réinitialiser ma progression</button></p>
+    </section>
+
+    <!-- ================= EXERCICES ================= -->
+    <section class="ecran" id="ecran-exercices" hidden>
+      <div class="panneau">
+        <div class="titre-ligne">
+          <h2>Exercices type examen</h2>
+          <div class="exo-entete"><div class="hud-info" id="exo-score"></div><button class="btn btn-discret btn-petit" id="exo-raz" title="Remet à zéro réussis, série et meilleure note">Remettre à zéro</button></div>
+        </div>
+        <div class="modes-exo">
+          <button class="mode-exo actif" data-mode="calcul">Calculs</button>
+          <button class="mode-exo" data-mode="dessin">Dessine le Gantt</button>
+          <button class="mode-exo" data-mode="qcm">QCM de cours</button>
+          <button class="mode-exo" data-mode="examen">Examen blanc</button>
+        </div>
+        <div class="champs-ligne" id="exo-options"></div>
+        <div id="exo-zone"></div>
+        <button class="btn btn-principal" id="exo-suivant" hidden>Question suivante ▸</button>
+      </div>
+    </section>
+
+    <section class="ecran" id="ecran-config" hidden>
+      <div class="grille-config">
+        <div class="panneau">
+          <h2><span class="num">1</span> Le scénario</h2>
+          <div class="sources">
+            <div class="source">
+              <h3>Aléatoire</h3>
+              <div class="champs-ligne">
+                <label>Processus <input type="number" id="alea-n" min="2" max="12" value="5"></label>
+                <label>Graine <input type="number" id="alea-graine" min="0" max="999999" placeholder="auto" data-optionnel></label>
+                <label class="case"><input type="checkbox" id="alea-es" checked> avec E/S</label>
+              </div>
+              <button class="btn" id="btn-alea">Générer une partie</button>
+            </div>
+            <div class="source">
+              <h3>Fichier</h3>
+              <p class="aide">.txt ou .json (100 Ko max). Exemples : <a href="exemples/cours-sans-es.txt" download>cours</a>, <a href="exemples/avec-es.txt" download>avec E/S</a>, <a href="exemples/famine.txt" download>famine</a>, <a href="exemples/scenario.json" download>JSON</a></p>
+              <label class="btn btn-fichier">Ouvrir un fichier…<input type="file" id="fichier" accept=".txt,.json,.csv,text/plain,application/json"></label>
+            </div>
+            <div class="source">
+              <h3>Préréglage</h3>
+              <select id="preset" aria-label="Préréglage"></select>
+            </div>
+          </div>
+
+          <label class="etiquette" for="scenario-texte">Processus <span class="aide">— nom · arrivée · priorité · rafales (CPU E/S CPU … CPU) · modifiable</span></label>
+          <textarea id="scenario-texte" spellcheck="false" rows="9" maxlength="20000"></textarea>
+          <div id="scenario-erreurs" class="erreurs"></div>
+          <div id="scenario-apercu"></div>
+          <button class="btn btn-discret" id="btn-export">Télécharger ce scénario (.txt)</button>
+        </div>
+
+        <div class="panneau">
+          <h2><span class="num">2</span> Les règles</h2>
+          <div class="algos" id="algos"></div>
+
+          <div class="reglages">
+            <label class="case" id="bloc-preemption"><input type="checkbox" id="opt-preemption"> Préemption <span class="aide" id="note-preemption"></span></label>
+            <label id="bloc-quantum">Quantum <input type="number" id="opt-quantum" min="1" max="20" value="2"> tics</label>
+            <label id="bloc-vieillissement">Vieillissement : +1 niveau de priorité tous les <input type="number" id="opt-vieillissement" min="1" max="20" value="3"> tics d'attente</label>
+            <label>Coût d'un changement de contexte <input type="number" id="opt-commutation" min="0" max="5" value="0"> tic(s)</label>
+          </div>
+
+          <h3 class="sous-titre">Options de jeu</h3>
+          <div class="reglages">
+            <label class="case"><input type="checkbox" id="opt-aide"> Correction immédiate (sinon tout est révélé à la fin)</label>
+            <label class="case"><input type="checkbox" id="opt-auto" checked> Jouer automatiquement les choix évidents (un seul candidat)</label>
+          </div>
+
+          <button class="btn btn-principal" id="btn-lancer">Lancer la partie ▸</button>
+          <p class="aide">Raccourcis en jeu : <kbd>1</kbd>…<kbd>9</kbd> élire le n-ième de la file, <kbd>0</kbd> garder le processus en cours, <kbd>U</kbd> annuler.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PARTIE ================= -->
+    <section class="ecran" id="ecran-jeu" hidden>
+      <div class="hud">
+        <div class="hud-temps">t = <b id="hud-t">0</b></div>
+        <div class="hud-info" id="hud-algo"></div>
+        <div class="hud-info">Décisions <b id="hud-dec">0</b></div>
+        <div class="hud-info" id="hud-err-bloc">Erreurs <b id="hud-err">0</b></div>
+        <div class="hud-serie" id="hud-serie" hidden></div>
+        <div class="hud-actions">
+          <button class="btn btn-discret" id="btn-passer" hidden title="Aller directement à la prochaine décision">⏩ Passer</button>
+          <label class="vitesse" title="Vitesse de défilement du temps">Vitesse
+            <select id="opt-vitesse">
+              <option value="lente">lente</option>
+              <option value="normale">normale</option>
+              <option value="rapide">rapide</option>
+              <option value="aucune">instantanée</option>
+            </select>
+          </label>
+          <button class="btn btn-indice" id="btn-indice" title="Rappelle le critère (coûte la 3e étoile en campagne)">💡 Indice</button>
+          <button class="btn btn-discret" id="btn-annuler" title="Raccourci : U">↶ Annuler</button>
+          <button class="btn btn-discret" id="btn-recommencer">Recommencer</button>
+          <button class="btn btn-discret" id="btn-auto" title="L'algorithme de référence joue la fin">Finir automatiquement</button>
+          <button class="btn btn-discret" id="btn-quitter">Quitter</button>
+        </div>
+      </div>
+
+      <div class="brief" id="brief" hidden></div>
+      <div class="consigne" id="consigne"></div>
+      <div id="indice"></div>
+      <div class="retour" id="retour"></div>
+
+      <div class="plateau">
+        <div class="zone" id="z-avenir"><h3>À venir</h3><div class="contenu"></div></div>
+        <div class="zone zone-file" id="z-file"><h3>File des prêts <span class="aide">tête →</span></h3><div class="contenu"></div></div>
+        <div class="zone zone-cpu" id="z-cpu"><h3>CPU</h3><div class="contenu"></div></div>
+        <div class="zone" id="z-es"><h3>Bloqués <span class="aide">en E/S</span></h3><div class="contenu"></div></div>
+        <div class="zone" id="z-fini"><h3>Terminés</h3><div class="contenu"></div></div>
+      </div>
+
+      <div class="panneau">
+        <h2>Diagramme de Gantt (en cours)</h2>
+        <div id="gantt-live" class="gantt-boite"></div>
+      </div>
+    </section>
+
+    <!-- ================= RÉSULTATS ================= -->
+    <section class="ecran" id="ecran-resultats" hidden>
+      <div id="res-niveau"></div>
+      <div class="panneau bandeau-score" id="res-score"></div>
+      <div class="panneau">
+        <h2>Ta partie</h2>
+        <div id="res-gantt-joueur" class="gantt-boite"></div>
+        <h2>Algorithme de référence</h2>
+        <div id="res-gantt-ref" class="gantt-boite"></div>
+      </div>
+      <div class="grille-2">
+        <div class="panneau">
+          <h2>Indicateurs de performance</h2>
+          <div id="res-indicateurs"></div>
+        </div>
+        <div class="panneau">
+          <h2>Tes erreurs</h2>
+          <div id="res-erreurs"></div>
+        </div>
+      </div>
+      <div class="panneau">
+        <h2>Détail par processus</h2>
+        <div id="res-procs"></div>
+      </div>
+      <div class="panneau">
+        <h2>Tous les algorithmes sur ce scénario</h2>
+        <p class="aide">Même scénario, mêmes paramètres (quantum, vieillissement, coût de commutation). En gras : la meilleure valeur. « Attente max » révèle la famine.</p>
+        <div id="res-comparaison"></div>
+      </div>
+      <div class="actions-fin">
+        <button class="btn" id="btn-rejouer">Rejouer ce scénario</button>
+        <button class="btn btn-principal" id="btn-nouvelle">Nouvelle partie</button>
+      </div>
+    </section>
+
+    <!-- ================= DEVINE ================= -->
+    <section class="ecran" id="ecran-devine" hidden>
+      <div class="panneau">
+        <div class="titre-ligne">
+          <h2>Devine l'algorithme</h2>
+          <div class="hud-info">Score <b id="dev-score">0 / 0</b></div>
+        </div>
+        <p class="aide">Voici des processus et le diagramme de Gantt produit par un algorithme mystère. Lequel ?</p>
+        <div id="dev-procs"></div>
+        <div id="dev-gantt" class="gantt-boite"></div>
+        <div class="choix-algos" id="dev-choix"></div>
+        <div class="retour" id="dev-retour"></div>
+        <button class="btn btn-principal" id="dev-suivant" hidden>Gantt suivant ▸</button>
+      </div>
+    </section>
+
+    <!-- ================= QUANTUM ================= -->
+    <section class="ecran" id="ecran-quantum" hidden>
+      <div class="panneau">
+        <h2>Effet du quantum en Round Robin</h2>
+        <p class="aide">Utilise le scénario de l'onglet « Partie libre ». Chaque changement de contexte coûte des tics pendant lesquels le CPU ne fait rien d'utile.</p>
+        <div class="champs-ligne">
+          <label>Coût d'un changement de contexte <input type="number" id="q-cout" min="0" max="5" value="1"> tic(s)</label>
+          <label>Quantum de 1 à <input type="number" id="q-max" min="2" max="30" value="12"></label>
+          <button class="btn" id="q-calculer">Recalculer</button>
+        </div>
+        <div class="grille-2">
+          <div><h3>Temps moyens (tics)</h3><div id="q-graph-temps"></div></div>
+          <div><h3>Surcoût des commutations</h3><div id="q-graph-cout"></div></div>
+        </div>
+        <div id="q-conclusion" class="conclusion"></div>
+        <div id="q-table"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <p>Systèmes informatiques — I3-RIOC — TP contrôle « Jeu de l'ordonnanceur »</p>
+    <nav class="pied-liens" aria-label="Informations légales">
+      <a href="rgpd.html">Confidentialité</a>
+      <a href="cgu.html">Mentions légales et CGU</a>
+      <button type="button" class="pied-lien" data-ouvrir-consentement>Gérer mes choix</button>
+    </nav>
+  </footer>
+
+  <script src="js/moteur.js"></script>
+  <script src="js/scenario.js"></script>
+  <script src="js/gantt.js"></script>
+  <script src="js/graphique.js"></script>
+  <script src="js/contenu.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/revision.js"></script>
+  <script src="js/entrainement.js"></script>
+  <script src="js/consentement.js"></script>
+</body>
+</html>

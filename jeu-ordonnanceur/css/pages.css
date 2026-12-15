@@ -1,0 +1,28 @@
+/* Pages annexes : confidentialité, CGU, 404 (s'ajoute à style.css) */
+.page { max-width: 760px; margin: 0 auto; padding: 32px 20px 48px; line-height: 1.65; }
+.page h1 { font-size: 1.6rem; margin: 18px 0 4px; letter-spacing: -.01em; }
+.page h2 { font-size: 1.08rem; margin: 30px 0 8px; }
+.page .maj { color: var(--doux); font-size: .85rem; margin-top: 0; }
+.page ul { padding-left: 20px; }
+.page code { background: #efeeea; padding: 1px 5px; border-radius: 4px; }
+.retour-accueil { display: inline-block; font-size: .9rem; text-decoration: none; }
+.retour-accueil:hover { text-decoration: underline; }
+.page .tableau-boite { overflow-x: auto; }
+.page .tableau td { vertical-align: top; }
+
+/* 404 : un Gantt où le processus demandé n'arrive jamais */
+.introuvable { text-align: center; padding-top: 56px; }
+.introuvable .code { font: 700 .85rem var(--mono); color: var(--doux); letter-spacing: .12em; }
+.introuvable h1 { font-size: 1.8rem; margin-top: 6px; }
+.introuvable p { color: var(--doux); max-width: 520px; margin: 8px auto 0; }
+.gantt-404 { max-width: 460px; margin: 30px auto 28px; text-align: left; font: 600 .8rem var(--mono); }
+.gantt-404 .ligne { display: flex; align-items: center; height: 28px; }
+.gantt-404 .nom { width: 62px; flex: none; }
+.gantt-404 .piste {
+  flex: 1; position: relative; height: 100%;
+  background-image: linear-gradient(90deg, #ece9e2 1px, transparent 1px); background-size: 10% 100%;
+}
+.gantt-404 .barre { position: absolute; top: 5px; bottom: 5px; border-radius: 3px; color: #fff; text-align: center; line-height: 18px; }
+.gantt-404 .absent { position: absolute; inset: 5px 0; border: 1.5px dashed var(--ko); border-radius: 3px; color: var(--ko); text-align: center; line-height: 15px; font-size: .72rem; }
+.gantt-404 .cpu { border-bottom: 2px solid var(--encre); margin-bottom: 4px; }
+.introuvable .btn-principal { display: inline-block; text-decoration: none; }

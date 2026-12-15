@@ -1,0 +1,29 @@
+== Scénario du cours : P1(0, 8) P2(1, 4) P3(2, 9) P4(3, 5), 1 tic = 100 ms ==
+-- cours-fcfs (fifo) :
+   P1 arrivée      1 ms  fin    801 ms  CPU   801 ms  commutations forcées 1
+   P2 arrivée    801 ms  fin   1201 ms  CPU   400 ms  commutations forcées 5
+   P3 arrivée   1201 ms  fin   2101 ms  CPU   900 ms  commutations forcées 6
+   P4 arrivée   2102 ms  fin   2602 ms  CPU   500 ms  commutations forcées 1
+-- cours-rr4 (rr) :
+   P1 arrivée      3 ms  fin   2503 ms  CPU   800 ms  commutations forcées 8
+   P2 arrivée    403 ms  fin   2003 ms  CPU   400 ms  commutations forcées 2
+   P3 arrivée    803 ms  fin   2604 ms  CPU   900 ms  commutations forcées 5
+   P4 arrivée   1203 ms  fin   2503 ms  CPU   500 ms  commutations forcées 3
+-- cours-prio (prio) :
+   P1 arrivée      5 ms  fin   1706 ms  CPU   800 ms  commutations forcées 6
+   P2 arrivée    100 ms  fin    500 ms  CPU   400 ms  commutations forcées 1
+   P3 arrivée   1706 ms  fin   2606 ms  CPU   900 ms  commutations forcées 4
+   P4 arrivée    500 ms  fin   1000 ms  CPU   500 ms  commutations forcées 3
+-- cours-other (other) :
+   P1 arrivée      2 ms  fin   2356 ms  CPU   800 ms  commutations forcées 342
+   P2 arrivée    100 ms  fin   1568 ms  CPU   400 ms  commutations forcées 193
+   P3 arrivée    202 ms  fin   2603 ms  CPU   900 ms  commutations forcées 319
+   P4 arrivée    302 ms  fin   2118 ms  CPU   500 ms  commutations forcées 242
+
+== Scénario avec E/S (rafales CPU,E/S,CPU...) ==
+-- es-fcfs (fifo) :
+   P1 arrivée      5 ms  fin   1506 ms  CPU   600 ms  commutations forcées 2
+   P2 arrivée    405 ms  fin   2106 ms  CPU   500 ms  commutations forcées 2
+   P3 arrivée    605 ms  fin   1205 ms  CPU   600 ms  commutations forcées 5
+   P4 arrivée   1205 ms  fin   2006 ms  CPU   400 ms  commutations forcées 9
+== FIN ==
