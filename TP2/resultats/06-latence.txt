@@ -1,0 +1,6 @@
+== cyclictest, 30 s par mesure, réveil toutes les 1 ms, sur le cœur 1 ==
+repos, SCHED_OTHER                 min    6  moy   277  99 %   541  99,9 %  1698  max  10430   (µs)
+repos, SCHED_FIFO 90               min    1  moy   190  99 %   236  99,9 %   403  max   9354   (µs)
+charge, SCHED_OTHER                min    2  moy    76  99 %   688  99,9 %  2521  max   8536   (µs)
+charge, SCHED_FIFO 90              min    0  moy     3  99 %    34  99,9 %   132  max   3136   (µs)
+== FIN ==
